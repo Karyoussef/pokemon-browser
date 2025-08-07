@@ -1,0 +1,13 @@
+.paginationWrapper {
+    margin-top: 20px;
+}
+
+.customPagination button{
+    background: white;
+    font-weight: bold;
+}
+
+.customPagination :global(.Mui-selected) {
+    background-color: black !important;
+    color: white;
+}

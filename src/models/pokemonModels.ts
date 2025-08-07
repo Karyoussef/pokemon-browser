@@ -2,11 +2,12 @@ import exp from "constants"
 
 export interface PokemonListItem {
     name: string,
-    url: string
+    url: string,
 }
 
 export interface PokemonListResponse {
-    results: PokemonListItem[]
+    results: PokemonListItem[],
+    count: number;
 }
 
 export interface PokemonDetailedItemResponse {
@@ -57,8 +58,14 @@ export interface PokemonDetailsItem {
     types: string [],
     abilities: Ability [],
     url: string,
-    stats: {name: string, baseStat: string}[]
+    stats: {name: string, baseStat: string}[],
+    count?: number;
     
+}
+
+export interface PokemonPageObj {
+    list: PokemonDetailsItem[],
+    count: number
 }
 
 export interface Ability {

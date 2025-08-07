@@ -17,7 +17,7 @@ const InfiniteList: React.FC = () => {
             setIsLoading(true);
             const pokemonPage = await fetchPokemonPage(currPage.toString());
             setList((prevList) => {
-                return prevList.concat(pokemonPage);
+                return prevList.concat(pokemonPage.list);
             })
             setIsLoading(false);
         }
