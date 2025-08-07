@@ -57,6 +57,9 @@ const InfiniteList: React.FC = () => {
                     size={"10vw"}
                 />
             }
+            <span className='pageInsights'>
+                Showing {list.length} Pokemon
+            </span>
         </>
     )
 }

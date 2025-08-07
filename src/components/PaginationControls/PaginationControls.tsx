@@ -17,16 +17,22 @@ const PaginationControls: React.FC<{ count: number }> = ({ count }) => {
     }
 
     const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
-        const newPage = value - 1; 
+        const newPage = value - 1;
         const newParams = new URLSearchParams(searchParams);
         newParams.set('page', newPage.toString());
         setSearchParams(newParams);
-      };
+    };
 
     return (
-        <Stack className={classes.paginationWrapper} spacing={2}>
-            <Pagination page={activePage} count={pages} variant="outlined" shape="rounded" className={classes.customPagination} onChange={handleChangePage} />
-        </Stack>
+        <>
+            <Stack className={classes.paginationWrapper} spacing={2}>
+                <Pagination page={activePage} count={pages} variant="outlined" shape="rounded" className={classes.customPagination} onChange={handleChangePage} />
+            </Stack>
+            <span className='pageInsights'>
+                page {activePage} of {pages} ({process.env.REACT_APP_PAGE_LIMIT} Pokemon shown)
+            </span>
+        </>
+
     )
 }
 

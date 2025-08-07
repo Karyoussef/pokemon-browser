@@ -5,13 +5,20 @@ import { PokemonDetailsItem as PokemonDetailsObj } from '../../models/pokemonMod
 import StatsBar from '../StatsBar/StatsBar';
 import PokeDimensions from '../PokeDimensions/PokeDimensions';
 import AbilityItem from '../AbilityItem/AbilityItem';
+import { ClipLoader } from "react-spinners";
+
 
 const PokemonDetailsItem: React.FC = () => {
 
     const { item } = useLoaderData<{ item: PokemonDetailsObj }>();
 
     return (
-        <Suspense fallback={<h1>Loading...</h1>}>
+        <Suspense fallback={ 
+            <ClipLoader
+                color="#172c9c"
+                size={"10vw"}
+            />
+        }>
             <Await resolve={item}>
                 {(loadedItem) => (
                     <div className={classes.itemWrapper}>
