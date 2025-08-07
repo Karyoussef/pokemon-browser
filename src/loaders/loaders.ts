@@ -1,8 +1,8 @@
 import { fetchPokemonPage } from "../api/api";
 import { LoaderFunctionArgs } from "react-router-dom";
-import { modes } from "../models/pokemonModels";
+import { modes, PokemonDetailsItem } from "../models/pokemonModels";
 
-export async function loadPokemonList({ request }: LoaderFunctionArgs) {
+export function loadPokemonList({ request }: LoaderFunctionArgs): { list: Promise<PokemonDetailsItem[]> } | undefined {
 
     const url = new URL(request.url);
     const currMode = url.searchParams.get("mode");
@@ -17,6 +17,8 @@ export async function loadPokemonList({ request }: LoaderFunctionArgs) {
         pageNumber = url.searchParams.get("page")!;
     }
 
-    const list = await fetchPokemonPage(pageNumber);
-    return list;
+    const list =  fetchPokemonPage(pageNumber);
+    return {
+        list
+    };
 }

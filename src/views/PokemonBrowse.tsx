@@ -1,12 +1,11 @@
 import classes from './PokemonBrowse.module.css';
-import { useSearchParams, useLoaderData } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { modes } from '../models/pokemonModels';
 import PokemonListMode from '../components/PokemonListMode/PokemonListMode';
-
+import PaginatedList from '../components/PaginatedList/PaginatedList';
+import InfiniteList from '../components/InfiniteList/InfiniteList';
 
 const PokemonBrowser: React.FC = () => {
-
-    const res = useLoaderData();    
 
     const [searchParams] = useSearchParams();
 
@@ -27,6 +26,8 @@ const PokemonBrowser: React.FC = () => {
             <h1 className={classes.pageTitle}> Pokedex </h1>
             <p className={classes.pageCaption}> Discover and explore Pokemon with { mode === modes.PAGINATED? "page controls" : "infinite scroll" } </p>
             <PokemonListMode />
+            { mode === modes.PAGINATED && <PaginatedList /> }
+            { mode === modes.INFINITE && <InfiniteList /> }
         </main>
     )
 }
