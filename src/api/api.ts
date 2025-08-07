@@ -22,7 +22,7 @@ export async function fetchPokemonPage(pageNumber: string): Promise<PokemonDetai
     return detailedPokemons;
 }
 
-export async function fetchPokemonItem(url: string | null = null): Promise<PokemonDetailsItem> {
+export async function fetchPokemonItem(url: string): Promise<PokemonDetailsItem> {
     
     if (!url) {
         //construct url
@@ -33,4 +33,9 @@ export async function fetchPokemonItem(url: string | null = null): Promise<Pokem
     const formattedItem = formatPokemonDetailsItem(resData);
     return formattedItem;
 
+}
+
+export async function fetchPokemonItemWithId(id: string): Promise<PokemonDetailsItem> {
+    const url = `${process.env.REACT_APP_BASE_API_URL}/${id}`;
+    return fetchPokemonItem(url);
 }

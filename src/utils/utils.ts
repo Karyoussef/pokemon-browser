@@ -1,6 +1,6 @@
 import { Ability, PokemonDetailedItemResponse, PokemonDetailsItem } from "../models/pokemonModels";
 
-export function formatPokemonDetailsItem(itemRes: PokemonDetailedItemResponse): PokemonDetailsItem {
+export function formatPokemonDetailsItem(itemRes: PokemonDetailedItemResponse, url: string): PokemonDetailsItem {
 
 
     const formattedObj: PokemonDetailsItem = {
@@ -10,7 +10,8 @@ export function formatPokemonDetailsItem(itemRes: PokemonDetailedItemResponse): 
         weight: itemRes.weight,
         baseExperience: itemRes.base_experience,
         types: getPokeTypes(itemRes),
-        abilities: getPokeAbilities(itemRes)
+        abilities: getPokeAbilities(itemRes),
+        url: url
     } 
 
     return formattedObj;

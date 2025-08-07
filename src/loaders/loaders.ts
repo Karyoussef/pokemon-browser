@@ -1,6 +1,7 @@
-import { fetchPokemonPage } from "../api/api";
+import { fetchPokemonItemWithId, fetchPokemonPage } from "../api/api";
 import { LoaderFunctionArgs } from "react-router-dom";
 import { modes, PokemonDetailsItem } from "../models/pokemonModels";
+import exp from "constants";
 
 export function loadPokemonList({ request }: LoaderFunctionArgs): { list: Promise<PokemonDetailsItem[]> } | undefined {
 
@@ -21,4 +22,16 @@ export function loadPokemonList({ request }: LoaderFunctionArgs): { list: Promis
     return {
         list
     };
+}
+
+export function laodPokemonDetails( { request, params }: LoaderFunctionArgs ): { item: Promise<PokemonDetailsItem> } {
+
+    const id = params.id;
+
+    const item = fetchPokemonItemWithId(id!);
+
+    return {
+        item
+    }
+
 }

@@ -47,7 +47,8 @@ export interface PokemonDetailsItem {
     weight: number,
     baseExperience: number,
     types: string [],
-    abilities: Ability []
+    abilities: Ability [],
+    url: string
 }
 
 export interface Ability {
