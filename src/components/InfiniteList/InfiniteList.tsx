@@ -3,12 +3,13 @@ import { PokemonDetailsItem } from "../../models/pokemonModels";
 import { fetchPokemonPage } from "../../api/api";
 import classes from './InfiniteList.module.css';
 import PokemonCard from "../PokemonCard/PokemonCard";
+import { ClipLoader } from "react-spinners";
 
 const InfiniteList: React.FC = () => {
 
     const [currPage, setCurrPage] = useState(0);
     const [list, setList] = useState<PokemonDetailsItem[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const scrollRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
@@ -29,27 +30,33 @@ const InfiniteList: React.FC = () => {
                 return;
             }
             const entry = entries[0];
-            if(entry.isIntersecting) {
+            if (entry.isIntersecting) {
                 setCurrPage((prevPage) => {
-                    return prevPage+1;
+                    return prevPage + 1;
                 })
             }
         })
-        
+
         observer.observe(scrollRef.current!);
-        
+
         return () => observer.disconnect()
-    
-    }, [])
+
+    }, [isLoading])
 
     return (
         <>
             <div className="gridWrapper">
-                {list.map(item => <PokemonCard item={item} key={item.name} />)}
+                {list.map(item => <PokemonCard item={item} key={item.name+item.url} />)}
             </div>
             <div className={classes.scrollElem} ref={scrollRef}>
             </div>
-            {isLoading && <h1>Loading...</h1>}
+            {   
+                <ClipLoader
+                    color="#172c9c"
+                    loading={isLoading}
+                    size={"10vw"}
+                />
+            }
         </>
     )
 }
