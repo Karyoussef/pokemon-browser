@@ -1,0 +1,36 @@
+import { PokemonDetailedItemResponse, PokemonDetailsItem, PokemonListResponse } from "../models/pokemonModels";
+import { formatPokemonDetailsItem, getPageOffset } from "../utils/utils";
+
+export async function fetchPokemonPage(pageNumber: string): Promise<PokemonDetailsItem[]> {
+
+    const pageOffset = getPageOffset(pageNumber);
+
+    const url = new URL(process.env.REACT_APP_BASE_API_URL!);
+    url.searchParams.set('limit', process.env.REACT_APP_PAGE_LIMIT!);
+    url.searchParams.set('offset', pageOffset.toString());
+    
+    const response = await fetch(url);
+    const resData: PokemonListResponse = await response.json();
+
+    const detailedPokemons = await Promise.all(
+        resData.results.map( async (pokeListItem) => {            
+            const item = await fetchPokemonItem(pokeListItem.url);
+            return item;
+        })
+    )
+
+    return detailedPokemons;
+}
+
+export async function fetchPokemonItem(url: string | null = null): Promise<PokemonDetailsItem> {
+    
+    if (!url) {
+        //construct url
+    }
+
+    const response = await fetch(url!);
+    const resData: PokemonDetailedItemResponse = await response.json();
+    const formattedItem = formatPokemonDetailsItem(resData);
+    return formattedItem;
+
+}

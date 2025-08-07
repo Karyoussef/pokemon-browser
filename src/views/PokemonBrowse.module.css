@@ -1,0 +1,24 @@
+.pokeListPageWrapper {
+    min-height: 100vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pokemonPaginatedPage {
+    background: linear-gradient(135deg, #d0f0fd, #a6d8ff);
+}
+
+.pokemonInfinitePage {
+    background: linear-gradient(135deg, #b2f2bb, #c3fae8);
+}
+
+.pageTitle {
+    text-align: center;
+}
+
+.pageCaption {
+    text-align: center;
+    font-size: 1rem;
+}

@@ -1,12 +1,33 @@
+import classes from './PokemonBrowse.module.css';
+import { useSearchParams, useLoaderData } from 'react-router-dom';
+import { modes } from '../models/pokemonModels';
+import PokemonListMode from '../components/PokemonListMode/PokemonListMode';
+
 
 const PokemonBrowser: React.FC = () => {
 
-    
+    const res = useLoaderData();    
+
+    const [searchParams] = useSearchParams();
+
+    const mode = searchParams.get('mode') || modes.PAGINATED;
+
+    function setPageStyle(): string {
+        if (mode === modes.PAGINATED) {
+            return classes.pokemonPaginatedPage;
+        }
+        if (mode === modes.INFINITE) {
+            return classes.pokemonInfinitePage;
+        }
+        return "";
+    }
 
     return (
-        <h1>
-            Pokemon Browser
-        </h1>
+        <main className={`${classes.pokeListPageWrapper} ${setPageStyle()}`}>
+            <h1 className={classes.pageTitle}> Pokedex </h1>
+            <p className={classes.pageCaption}> Discover and explore Pokemon with { mode === modes.PAGINATED? "page controls" : "infinite scroll" } </p>
+            <PokemonListMode />
+        </main>
     )
 }
 

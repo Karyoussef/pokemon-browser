@@ -1,0 +1,47 @@
+import { Ability, PokemonDetailedItemResponse, PokemonDetailsItem } from "../models/pokemonModels";
+
+export function formatPokemonDetailsItem(itemRes: PokemonDetailedItemResponse): PokemonDetailsItem {
+
+
+    const formattedObj: PokemonDetailsItem = {
+        name: itemRes.name,
+        sprite: itemRes.sprites.other["official-artwork"].front_default,
+        height: itemRes.height,
+        weight: itemRes.weight,
+        baseExperience: itemRes.base_experience,
+        types: getPokeTypes(itemRes),
+        abilities: getPokeAbilities(itemRes)
+    } 
+
+    return formattedObj;
+}
+
+function getPokeTypes(itemRes: PokemonDetailedItemResponse): string [] {
+    const typesRes = itemRes.types;
+    const formattedTypes = typesRes.map((typeItem) => {
+        return typeItem.type.name;
+    })
+    return formattedTypes;
+
+}
+
+function getPokeAbilities(itemRes: PokemonDetailedItemResponse): Ability [] {
+    const abilitiesRes = itemRes.abilities;
+    const formattedAbilities: Ability[] = abilitiesRes.map((abilityItem) => {
+        const formattedItem: Ability = {
+            name: abilityItem.ability.name,
+            isHidden: abilityItem.is_hidden
+        } 
+        return formattedItem;
+    })
+
+    return formattedAbilities;
+
+}
+
+export function getPageOffset(pageNumber: string): number {
+
+    const number = parseInt(pageNumber);
+    return number*parseInt(process.env.REACT_APP_PAGE_LIMIT!);
+
+}
