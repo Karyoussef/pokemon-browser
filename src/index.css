@@ -22,3 +22,11 @@ progress {
   -moz-appearance: none;
 }
 
+.gridWrapper {
+  max-width: 80%;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 50px;
+}

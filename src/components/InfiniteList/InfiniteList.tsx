@@ -24,7 +24,7 @@ const InfiniteList: React.FC = () => {
 
     return (
         <>
-            <div className={classes.gridWrapper}>
+            <div className="gridWrapper">
                 {list.map(item => <PokemonCard item={item} key={item.name} />)}
             </div>
             {isLoading && <h1>Loading...</h1>}

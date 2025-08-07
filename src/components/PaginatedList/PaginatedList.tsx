@@ -13,7 +13,7 @@ const PaginatedList: React.FC = () => {
     function renderCardSkeletonList() {
         
         return (
-            <div className={classes.gridWrapper}>
+            <div className="gridWrapper">
                 {Array.from({ length: 20 }).map((_, index) => (
                 <CardSkeleton key={index} />
                 ))}
@@ -26,7 +26,7 @@ const PaginatedList: React.FC = () => {
             <Await resolve={list}>
                 {/* { (loadedList) => loadedList.map(item  => <PokemonCard item={item} key={item.name} />) } */}
                 { (loadedList) => (
-                    <div className={classes.gridWrapper}>
+                    <div className="gridWrapper">
                         { loadedList.map(item  => <PokemonCard item={item} key={item.name} />) }
                     </div>
                 ) }
