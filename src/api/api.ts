@@ -30,7 +30,7 @@ export async function fetchPokemonItem(url: string): Promise<PokemonDetailsItem>
 
     const response = await fetch(url!);
     const resData: PokemonDetailedItemResponse = await response.json();
-    const formattedItem = formatPokemonDetailsItem(resData);
+    const formattedItem = formatPokemonDetailsItem(resData, url);
     return formattedItem;
 
 }

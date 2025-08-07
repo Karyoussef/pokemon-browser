@@ -1,8 +1,11 @@
+import classes from './PokemonDetails.module.css';
+import PokemonDetailsItem from "../components/PokemonDetailsItem/PokemonDetailsItem";
+
 const PokemonDetails: React.FC = () => {
     return (
-        <h1>
-            PokemonDetails
-        </h1>
+        <main className={`page-wrapper ${classes.pageWrapperBackground}`}>
+            <PokemonDetailsItem />
+        </main>
     )
 }
 

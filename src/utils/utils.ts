@@ -11,7 +11,8 @@ export function formatPokemonDetailsItem(itemRes: PokemonDetailedItemResponse, u
         baseExperience: itemRes.base_experience,
         types: getPokeTypes(itemRes),
         abilities: getPokeAbilities(itemRes),
-        url: url
+        url: url,
+        stats: getStats(itemRes)
     } 
 
     return formattedObj;
@@ -24,6 +25,18 @@ function getPokeTypes(itemRes: PokemonDetailedItemResponse): string [] {
     })
     return formattedTypes;
 
+}
+
+function getStats(itemRes: PokemonDetailedItemResponse): {name: string, baseStat: string}[] {
+    const statsRes = itemRes.stats;
+    const formattedStats = statsRes.map((stat) => {
+        const formattedStat = {
+            name: stat.stat.name,
+            baseStat: stat.base_stat
+        }
+        return formattedStat;
+    })
+    return formattedStats;
 }
 
 function getPokeAbilities(itemRes: PokemonDetailedItemResponse): Ability [] {

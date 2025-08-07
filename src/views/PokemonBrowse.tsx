@@ -22,7 +22,7 @@ const PokemonBrowser: React.FC = () => {
     }
 
     return (
-        <main className={`${classes.pokeListPageWrapper} ${setPageStyle()}`}>
+        <main className={`page-wrapper ${setPageStyle()}`}>
             <h1 className={classes.pageTitle}> Pokedex </h1>
             <p className={classes.pageCaption}> Discover and explore Pokemon with { mode === modes.PAGINATED? "page controls" : "infinite scroll" } </p>
             <PokemonListMode />

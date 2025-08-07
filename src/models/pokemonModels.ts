@@ -35,6 +35,14 @@ export interface PokemonDetailedItemResponse {
             },
             is_hidden: boolean
         }
+    ],
+    stats: [
+        {
+            base_stat: string,
+            stat: {
+                name: string
+            }
+        }
     ]
 
 }
@@ -48,7 +56,9 @@ export interface PokemonDetailsItem {
     baseExperience: number,
     types: string [],
     abilities: Ability [],
-    url: string
+    url: string,
+    stats: {name: string, baseStat: string}[]
+    
 }
 
 export interface Ability {

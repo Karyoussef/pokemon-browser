@@ -1,4 +1,5 @@
 .cardWrapper {
+    all: unset;
     background-color: white;
     cursor: pointer;
     border: 1px solid #bdbdbd;;
@@ -7,6 +8,7 @@
     flex-direction: column;
     align-items: center;
     padding: 8px;
+
 }
 
 .cardName {
@@ -22,4 +24,5 @@
     max-width: 100%;
     height: auto;
     display: block;
+    background-color: #e0e0e0;
 }
