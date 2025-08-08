@@ -77,3 +77,14 @@ export const modes = {
     PAGINATED: "paginated",
     INFINITE: "infinite"
 }
+
+export interface PokeListContextType {
+
+    currPage: number,
+    setCurrPage: React.Dispatch<React.SetStateAction<number>>,
+    list: PokemonDetailsItem[],
+    setList: React.Dispatch<React.SetStateAction<PokemonDetailsItem[]>>,
+    isLoading: boolean,
+    setIsLoading: React.Dispatch<React.SetStateAction<boolean>>
+
+}

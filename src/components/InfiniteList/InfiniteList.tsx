@@ -4,12 +4,17 @@ import { fetchPokemonPage } from "../../api/api";
 import classes from './InfiniteList.module.css';
 import PokemonCard from "../PokemonCard/PokemonCard";
 import { ClipLoader } from "react-spinners";
+import { useContext } from "react";
+import { PokeListContext } from "../../Contexts/PokeListProvider";
 
 const InfiniteList: React.FC = () => {
 
-    const [currPage, setCurrPage] = useState(0);
-    const [list, setList] = useState<PokemonDetailsItem[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    // const [currPage, setCurrPage] = useState(0);
+    // const [list, setList] = useState<PokemonDetailsItem[]>([]);
+    // const [isLoading, setIsLoading] = useState(true);
+
+    const {currPage, setCurrPage, list, setList, isLoading, setIsLoading} = useContext(PokeListContext)!;
+
     const scrollRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
