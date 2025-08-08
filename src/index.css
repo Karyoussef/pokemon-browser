@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font-family: 'Roboto', sans-serif;
-  
+
 }
 
 html {
@@ -26,7 +26,7 @@ progress {
   max-width: 80%;
   padding: 10px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   margin-top: 50px;
 }
@@ -35,4 +35,10 @@ progress {
   margin-top: 16px;
   margin-bottom: 16px;
   color: black;
+}
+
+@media (min-width: 600px) {
+  .gridWrapper {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

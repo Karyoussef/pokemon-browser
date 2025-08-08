@@ -3,7 +3,7 @@
     font-size: .8rem;
     display: flex;
     justify-content: space-between;
-    width: 35%;
+    width: 50%;
     margin-bottom: 8px;
     align-items: center;
 }
@@ -26,3 +26,8 @@
     color: gray;
 }
 
+@media (min-width: 1024px) {
+    .abilityWrapper {
+        width: 35%;
+    }
+}
