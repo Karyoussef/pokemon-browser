@@ -5,7 +5,13 @@ import { modes, PokemonDetailsItem, PokemonPageObj } from "../models/pokemonMode
 export function loadPokemonList({ request }: LoaderFunctionArgs): { list: Promise<PokemonPageObj> } | undefined {
 
     const url = new URL(request.url);
-    const currMode = url.searchParams.get("mode");
+    let currMode: string | null;
+    if (!url.searchParams.has("mode")) {
+        currMode = modes.PAGINATED;
+    } else {
+        currMode = url.searchParams.get("mode");
+    }
+
 
     if (currMode !== modes.PAGINATED) {
         return;
