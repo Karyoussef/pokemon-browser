@@ -10,6 +10,13 @@ export async function fetchPokemonPage(pageNumber: string): Promise<PokemonPageO
     url.searchParams.set('offset', pageOffset.toString());
     
     const response = await fetch(url);
+
+    if (!response.ok) {
+        const error =  new Error(JSON.stringify({data: "Error while fetching pokemon list!"}));
+        error.name = "CustomError";
+        throw error;
+    }
+
     const resData: PokemonListResponse = await response.json();
 
     const detailedPokemons = await Promise.all(
@@ -26,6 +33,13 @@ export async function fetchPokemonPage(pageNumber: string): Promise<PokemonPageO
 export async function fetchPokemonItem(url: string): Promise<PokemonDetailsItem> {
     
     const response = await fetch(url!);
+
+    if (!response.ok) {
+        const error =  new Error(JSON.stringify({data: "Error while fetching pokemon Item!"}));
+        error.name = "CustomError";
+        throw error;
+    }
+
     const resData: PokemonDetailedItemResponse = await response.json();
     const formattedItem = formatPokemonDetailsItem(resData, url);
     return formattedItem;
