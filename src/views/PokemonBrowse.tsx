@@ -26,8 +26,8 @@ const PokemonBrowser: React.FC = () => {
             <h1 className={classes.pageTitle}> Pokedex </h1>
             <p className={classes.pageCaption}> Discover and explore Pokemon with { mode === modes.PAGINATED? "page controls" : "infinite scroll" } </p>
             <PokemonListMode />
-            { mode === modes.PAGINATED && <PaginatedList /> }
-            { mode === modes.INFINITE && <InfiniteList /> }
+            { mode === modes.PAGINATED && <PaginatedList key={mode} /> }
+            { mode === modes.INFINITE && <InfiniteList key={mode} /> }
         </main>
     )
 }

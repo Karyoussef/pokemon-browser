@@ -28,7 +28,7 @@ const ErrorPage: React.FC = () => {
     return (
         <div className={`page-wrapper ${classes.errorPage}`}>
             <div className={classes.errorContent}>
-                <h1>
+                <h1 className={classes.errorTitle}>
                     {message}
                 </h1>
                 {canRetry && <button onClick={() => window.location.reload()} className={classes.retryButton}>Retry</button>}

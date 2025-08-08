@@ -18,6 +18,13 @@ const InfiniteList: React.FC = () => {
     const scrollRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
+        return () => {
+            setCurrPage(0);
+            setList([]);
+        }
+    }, [])
+
+    useEffect(() => {
         async function fetchPage(currPage: number) {
             setIsLoading(true);
             const pokemonPage = await fetchPokemonPage(currPage.toString());
@@ -27,6 +34,9 @@ const InfiniteList: React.FC = () => {
             setIsLoading(false);
         }
         fetchPage(currPage);
+
+        
+
     }, [currPage])
 
     useEffect(() => {

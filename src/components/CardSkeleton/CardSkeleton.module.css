@@ -10,5 +10,20 @@
 }
 
 .skeletonItem {
-    margin-bottom: 10px;
+    margin-bottom: 10px;   
 }
+
+.skeletonItemBg {
+    display: none;
+}
+
+
+@media (min-width: 1024px) {
+    .skeletonItemBg {
+      display: block;
+    }
+
+    .skeletonItemSm {
+        display: none;
+    }
+  }

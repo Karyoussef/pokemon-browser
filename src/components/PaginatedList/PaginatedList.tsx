@@ -25,7 +25,7 @@ const PaginatedList: React.FC = () => {
 
     return (
         <>
-            <Suspense key={searchParams.get("page")} fallback={renderCardSkeletonList()}>
+            <Suspense key={`${searchParams.get("page")}`} fallback={renderCardSkeletonList()}>
                 <Await resolve={list}>
                     {(loadedList) => (
                         <>
